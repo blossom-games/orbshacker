@@ -27,7 +27,7 @@ jobs:
 
       - name: Build executable
         run: |
-          pyinstaller --onefile orbshacker.spec
+          pyinstaller orbshacker.spec
 
       - name: Install Inno Setup
         shell: pwsh
