@@ -1,4 +1,4 @@
-; Inno Setup installer script for orbshacker
+﻿; Inno Setup installer script for orbshacker
 ; Generates a professional Windows installer (.exe)
 ;
 ; Build:
@@ -26,7 +26,6 @@ AllowNoIcons=yes
 LicenseFile=..\LICENSE
 OutputDir=..\dist
 OutputBaseFilename=Orbshacker-{#MyAppVersion}-Setup
-SetupIconFile=..\icon.ico
 UninstallDisplayIcon={app}\{#MyAppExeName}
 Compression=lzma2/max
 SolidCompression=yes
