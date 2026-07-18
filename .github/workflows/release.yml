@@ -25,9 +25,28 @@ jobs:
           pip install -r requirements.txt
           pip install pyinstaller
 
-      - name: Build executable
+      - name: Build executable (onedir)
         run: |
-          pyinstaller --onefile --name orbshacker --console --add-data "settings.py;." --collect-all orbshacker orbshacker.py
+          pyinstaller orbshacker.spec
+
+      - name: Install Inno Setup
+        shell: pwsh
+        run: |
+          # Download Inno Setup portable
+          $issUrl = "https://jrsoftware.org/download.php/innosetup.exe"
+          $issPath = "$env:TEMP\innosetup.exe"
+          [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+          Invoke-WebRequest -Uri $issUrl -OutFile $issPath
+          # Install silently
+          Start-Process -FilePath $issPath -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /DIR=C:\InnoSetup' -Wait
+          Write-Host "Inno Setup installed"
+          # Make ISCC available
+          echo "C:\InnoSetup" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+
+      - name: Create Installer
+        shell: pwsh
+        run: |
+          & "C:\InnoSetup\ISCC.exe" installer\installer.iss
 
       - name: Get tag name
         id: tag
@@ -41,12 +60,29 @@ jobs:
           name: Orbshacker ${{ steps.tag.outputs.TAG_NAME }}
           body: |
             ## Orbshacker ${{ steps.tag.outputs.TAG_NAME }}
-            
-            ### Download
-            Download `orbshacker.exe` below and run it. No Python required!
-            
-            ### What's new
+
+            ### 📥 Download
+
+            | File | Description |
+            |------|-------------|
+            | `Orbshacker-${{ steps.tag.outputs.TAG_NAME }}-Setup.exe` | **Recommended** — Installer with Start Menu shortcut and uninstaller |
+            | `orbshacker.exe` | Portable standalone .exe (from dist folder) |
+
+            ### ✨ What's new
+            - Brand new desktop GUI built with CustomTkinter — no terminal needed
+            - Modern dark theme with sidebar navigation
+            - In-app console log for real-time feedback
+            - One-click game search and launch
+            - Windows installer for easy setup
+
+            ### 🚀 Quick start
+            1. Download and run `Orbshacker-${{ steps.tag.outputs.TAG_NAME }}-Setup.exe`
+            2. Launch Orbshacker from Start Menu or Desktop shortcut
+            3. Search for a game and click "Create & Launch"
+
             See the [commit log](https://github.com/${{ github.repository }}/commits/${{ steps.tag.outputs.TAG_NAME }}) for details.
-          files: dist/orbshacker.exe
+          files: |
+            dist/orbshacker.exe
+            dist/Orbshacker-${{ steps.tag.outputs.TAG_NAME }}-Setup.exe
           draft: false
           prerelease: false

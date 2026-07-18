@@ -1,21 +1,16 @@
 #!/usr/bin/env python3
 """
-Backward-compatible entry point.
+orbshacker – main entry point.
 
-Usage:
-    python orbshacker.py         (main menu)
-    python -m orbshacker         (package-style)
-
-When launched with --timer-mode (by a renamed copy of itself),
-it runs the 15-minute timer instead of the main menu.
+Delegates to ``orbshacker._entry.run_app()`` which detects frozen vs source
+mode and launches the appropriate UI (GUI or terminal).
 """
 
 import sys
 import os
+import traceback
 
-# ── Safety: redirect stdio to devnull when running without a console ──────────
-# PyInstaller --noconsole (or pythonw) sets sys.stdout/stderr/stdin to None.
-# Redirect to devnull so print() / input() don't crash the whole app.
+# ── Safety: redirect stdio when running without console ─────────────────────
 if sys.stdout is None:
     sys.stdout = open(os.devnull, "w")
 if sys.stderr is None:
@@ -23,21 +18,20 @@ if sys.stderr is None:
 if sys.stdin is None:
     sys.stdin = open(os.devnull, "r")
 
-if "--timer-mode" in sys.argv:
-    from orbshacker.timer import run_timer
-    run_timer()
-else:
-    from orbshacker.main import main
-    from orbshacker.ui import print_color, Colors
 
+def main():
+    from orbshacker._entry import run_app
+    run_app()
+
+
+if __name__ == "__main__":
     try:
         main()
     except KeyboardInterrupt:
-        print_color("\n\n[!] Interrupted", Colors.YELLOW)
+        print("\n[!] Interrupted")
         sys.exit(0)
     except Exception as e:
-        print_color(f"\n[ERROR] Fatal error: {e}", Colors.RED, bold=True)
-        import traceback
+        print(f"\n[ERROR] Fatal: {e}")
         traceback.print_exc()
         input("\nPress Enter to exit...")
         sys.exit(1)

@@ -96,6 +96,7 @@ def show_credits():
     print_boxed_title("CREDITS", width=65, color=Colors.CYAN)
     credits_text = f"""
     {Colors.BOLD}Developer:{Colors.RESET} {Colors.CYAN}{config.DEVELOPER}{Colors.RESET}
+    {Colors.BOLD}Original terminal version:{Colors.RESET} {Colors.GRAY}Strykey{Colors.RESET}
     {Colors.BOLD}Version:{Colors.RESET}   {Colors.WHITE}{config.VERSION}{Colors.RESET}
 
     {Colors.BOLD}Description:{Colors.RESET}

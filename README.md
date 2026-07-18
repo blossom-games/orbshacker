@@ -7,7 +7,7 @@
 [![Platform](https://img.shields.io/badge/Platform-Windows%20Only-555555?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/strykey/orbshacker)
 [![Discord](https://img.shields.io/badge/Discord-Game%20Spoofer-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.com)
 [![License](https://img.shields.io/badge/License-GPL%20v3-c0392b?style=for-the-badge&logo=opensourceinitiative&logoColor=white)](./LICENSE)
-[![Version](https://img.shields.io/badge/Version-2.1.0-4ade80?style=for-the-badge&logo=semanticrelease&logoColor=white)](https://github.com/strykey/orbshacker/releases)
+[![Version](https://img.shields.io/badge/Version-2.1.1-4ade80?style=for-the-badge&logo=semanticrelease&logoColor=white)](https://github.com/strykey/orbshacker/releases)
 
 <br/>
 
@@ -60,7 +60,7 @@ You search for the game by name directly inside the tool. The tool fetches the g
 
 **Manual Mode** supports custom executable names if you need to spoof something not in the database.
 
-**Beautiful Interface** is a colored terminal UI with loading animations, because plain text is boring.
+**Beautiful Desktop GUI** is a modern CustomTkinter app with dark theme, sidebar navigation, and real-time console logging — no terminal needed.
 
 <br/>
 
@@ -76,11 +76,19 @@ To detect this method, Discord would need kernel-level anti-cheat software compa
 
 ## Requirements
 
-Python 3.7 or higher, Windows only. Internet connection for database fetching. Discord must be running the spoofer only works when Discord is active and scanning processes.
+Windows only. Internet connection for database fetching. Discord must be running — the spoofer only works when Discord is active and scanning processes.
 
 <br/>
 
 ## Installation
+
+### For non-developers (recommended)
+
+1. Download the latest `Orbshacker-v*.*.*-Setup.exe` from the [Releases page](https://github.com/Strykey/orbshacker/releases)
+2. Run the installer — it adds a Start Menu shortcut and desktop icon
+3. Launch Orbshacker from the Start Menu
+
+### For developers (from source)
 
 ```bash
 git clone https://github.com/strykey/orbshacker.git
@@ -94,26 +102,31 @@ Place `exe.exe` in the project root directory. This is the base executable that 
 
 ## Usage
 
+### Desktop app (recommended)
+
+Launch Orbshacker from the Start Menu or desktop shortcut. The app has:
+
+- **Home** — dashboard with quick-action cards and live console log
+- **Discord DB** — search games by name or abbreviation, one-click launch
+- **Manual Mode** — enter any executable name manually
+- **Steam Quest** — search Steam Store, automatically generate appmanifest + exe
+- **Settings** — view current configuration
+- **About** — credits and info
+
+Run multiple games simultaneously for multi-quest completion.
+
+### Terminal UI (if you're running from source)
+
 ```bash
 python orbshacker.py
 ```
 
-Or via the package entry point:
+If `customtkinter` isn't installed, the app falls back to the terminal menu:
 
-```bash
-python -m orbshacker
-```
-
-### Menu options
-
-`1` Search Discord database by name or abbreviation
-
-`2` Manual mode, enter a custom executable name
-
-`3` Steam special quest mode
-
-`4` Credits and project info
-
+`1` Search Discord database by name or abbreviation  
+`2` Manual mode, enter a custom executable name  
+`3` Steam special quest mode  
+`4` Credits and project info  
 `5` Exit
 
 ### Completing all quests in 15 minutes
@@ -188,7 +201,9 @@ GPL v3. Attribution required. Modified versions must also be GPL v3. Source code
 
 <div align="center">
 
-made with questionable life choices by **Strykey**
+made with questionable life choices by **Ethan Tang**  
+
+*Original terminal version by Strykey*
 
 <br/>
 

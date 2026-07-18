@@ -5,7 +5,7 @@
 
 # ── App identity ──────────────────────────────────────────────
 VERSION   = "2.1.1"
-DEVELOPER = "Strykey"
+DEVELOPER = "Ethan Tang"
 
 # ── GitHub repo (for auto-update in .exe builds) ─────────────
 GITHUB_REPO_OWNER = "Strykey"
