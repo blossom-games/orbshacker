@@ -32,20 +32,23 @@ jobs:
       - name: Install Inno Setup
         shell: pwsh
         run: |
-          # Download Inno Setup portable
-          $issUrl = "https://jrsoftware.org/download.php/innosetup.exe"
-          $issPath = "$env:TEMP\innosetup.exe"
+          # Download Inno Setup from the official source
+          $issUrl = "https://files.jrsoftware.org/is/6/innosetup-6.3.3.exe"
+          $issPath = "$env:TEMP\innosetup-6.3.3.exe"
           [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-          Invoke-WebRequest -Uri $issUrl -OutFile $issPath
-          # Install silently
+          Write-Host "Downloading Inno Setup..."
+          Invoke-WebRequest -Uri $issUrl -OutFile $issPath -UseBasicParsing
+          Write-Host "Downloaded. Installing..."
+          # Install silently to custom directory
           Start-Process -FilePath $issPath -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /DIR=C:\InnoSetup' -Wait
           Write-Host "Inno Setup installed"
-          # Make ISCC available
+          # Make ISCC available via PATH
           echo "C:\InnoSetup" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
 
       - name: Create Installer
         shell: pwsh
         run: |
+          # Build installer using the spec
           & "C:\InnoSetup\ISCC.exe" installer\installer.iss
 
       - name: Get tag name
