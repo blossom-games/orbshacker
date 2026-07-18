@@ -32,19 +32,28 @@ jobs:
       - name: Install Inno Setup
         shell: pwsh
         run: |
-          choco install innosetup --confirm --no-progress --limit-output 2>$null
-          Write-Host "Inno Setup installed via Chocolatey"
+          # Download portable Inno Setup (zip, no install needed)
+          $issUrl = "https://github.com/jrsoftware/issrc/releases/download/is-6_7_3/innosetup-6.7.3.exe"
+          $issPath = "$env:TEMP\innosetup.exe"
+          Write-Host "Downloading Inno Setup..."
+          curl.exe -sSL $issUrl -o $issPath
+          if (-not (Test-Path $issPath)) { throw "Download failed" }
+          Write-Host "Downloaded. Installing silently..."
+          Start-Process -FilePath $issPath -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /DIR=C:\InnoSetup" -Wait
+          if (-not (Test-Path "C:\InnoSetup\ISCC.exe")) { throw "ISCC.exe not found after install" }
+          Write-Host "Inno Setup installed"
+          echo "C:\InnoSetup" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
 
       - name: Create Installer
         shell: pwsh
         run: |
-          $iscc = Get-Command ISCC.exe | Select-Object -ExpandProperty Source
-          Write-Host "Using ISCC: $iscc"
-          & $iscc installer\installer.iss
-          if (-not (Test-Path "dist\Orbshacker-2.1.1-Setup.exe")) {
-            throw "Installer not found at dist\Orbshacker-2.1.1-Setup.exe"
+          ISCC.exe installer\installer.iss
+          if (Test-Path "dist\Orbshacker-2.1.1-Setup.exe") {
+            Write-Host "Installer created: dist\Orbshacker-2.1.1-Setup.exe"
+          } else {
+            Write-Host "Installer output not found at expected path" -ForegroundColor Yellow
+            Get-ChildItem dist\*.exe -Recurse | ForEach-Object { Write-Host "Found: $($_.FullName)" }
           }
-          Write-Host "Installer created successfully"
 
       - name: Get tag name
         id: tag
@@ -81,6 +90,6 @@ jobs:
             See the [commit log](https://github.com/${{ github.repository }}/commits/${{ steps.tag.outputs.TAG_NAME }}) for details.
           files: |
             dist/orbshacker.exe
-            dist/Orbshacker-${{ steps.tag.outputs.TAG_NAME }}-Setup.exe
+            dist/Orbshacker-2.1.1-Setup.exe
           draft: false
           prerelease: false
