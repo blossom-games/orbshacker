@@ -9,7 +9,7 @@
 #define MyAppName "Orbshacker"
 #define MyAppVersion "2.1.1"
 #define MyAppPublisher "Ethan Tang"
-#define MyAppURL "https://github.com/Strykey/orbshacker"
+#define MyAppURL "https://github.com/blossom-games/orbshacker"
 #define MyAppExeName "orbshacker.exe"
 
 [Setup]

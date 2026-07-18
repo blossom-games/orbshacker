@@ -84,7 +84,7 @@ Windows only. Internet connection for database fetching. Discord must be running
 
 ### For non-developers (recommended)
 
-1. Download the latest `Orbshacker-v*.*.*-Setup.exe` from the [Releases page](https://github.com/Strykey/orbshacker/releases)
+1. Download the latest `Orbshacker-v*.*.*-Setup.exe` from the [Releases page](https://github.com/blossom-games/orbshacker/releases)
 2. Run the installer — it adds a Start Menu shortcut and desktop icon
 3. Launch Orbshacker from the Start Menu
 
