@@ -32,22 +32,19 @@ jobs:
       - name: Install Inno Setup
         shell: pwsh
         run: |
-          # Download Inno Setup from GitHub releases (reliable direct URL)
-          $issUrl = "https://github.com/jrsoftware/issrc/releases/download/is-6_7_3/innosetup-6.7.3.exe"
-          $issPath = "$env:TEMP\innosetup-6.7.3.exe"
-          [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-          Write-Host "Downloading Inno Setup 6.7.3..."
-          Invoke-WebRequest -Uri $issUrl -OutFile $issPath -UseBasicParsing
-          Write-Host "Downloaded ($((Get-Item $issPath).Length) bytes). Installing..."
-          Start-Process -FilePath $issPath -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /DIR=C:\InnoSetup' -Wait
-          Write-Host "Inno Setup installed"
-          echo "C:\InnoSetup" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          choco install innosetup --confirm --no-progress --limit-output 2>$null
+          Write-Host "Inno Setup installed via Chocolatey"
 
       - name: Create Installer
         shell: pwsh
         run: |
-          # Build installer using the spec
-          & "C:\InnoSetup\ISCC.exe" installer\installer.iss
+          $iscc = Get-Command ISCC.exe | Select-Object -ExpandProperty Source
+          Write-Host "Using ISCC: $iscc"
+          & $iscc installer\installer.iss
+          if (-not (Test-Path "dist\Orbshacker-2.1.1-Setup.exe")) {
+            throw "Installer not found at dist\Orbshacker-2.1.1-Setup.exe"
+          }
+          Write-Host "Installer created successfully"
 
       - name: Get tag name
         id: tag
