@@ -25,9 +25,9 @@ jobs:
           pip install -r requirements.txt
           pip install pyinstaller
 
-      - name: Build executable (onedir)
+      - name: Build executable
         run: |
-          pyinstaller orbshacker.spec
+          pyinstaller --onefile orbshacker.spec
 
       - name: Install Inno Setup
         shell: pwsh
