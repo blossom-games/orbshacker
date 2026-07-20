@@ -4,7 +4,7 @@
 # ╚═══════════════════════════════════════════════════════════╝
 
 # ── App identity ──────────────────────────────────────────────
-VERSION   = "2.1.1"
+VERSION   = "2.1.2"
 DEVELOPER = "Ethan Tang"
 
 # ── GitHub repo (for auto-update in .exe builds) ─────────────

@@ -44,12 +44,21 @@ jobs:
           Write-Host "Inno Setup installed"
           echo "C:\InnoSetup" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
 
+      - name: Get version from settings.py
+        id: version
+        shell: pwsh
+        run: |
+          $content = Get-Content settings.py
+          $version = ($content | Select-String 'VERSION\s*=\s*"([^"]+)"').Matches.Groups[1].Value
+          echo "VERSION=$version" >> $env:GITHUB_OUTPUT
+
       - name: Create Installer
         shell: pwsh
         run: |
           ISCC.exe installer\installer.iss
-          if (Test-Path "dist\Orbshacker-2.1.1-Setup.exe") {
-            Write-Host "Installer created: dist\Orbshacker-2.1.1-Setup.exe"
+          $installerPath = "dist\Orbshacker-${{ steps.version.outputs.VERSION }}-Setup.exe"
+          if (Test-Path $installerPath) {
+            Write-Host "Installer created: $installerPath"
           } else {
             Write-Host "Installer output not found at expected path" -ForegroundColor Yellow
             Get-ChildItem dist\*.exe -Recurse | ForEach-Object { Write-Host "Found: $($_.FullName)" }
@@ -72,8 +81,7 @@ jobs:
 
             | File | Description |
             |------|-------------|
-            | `Orbshacker-${{ steps.tag.outputs.TAG_NAME }}-Setup.exe` | **Recommended** — Installer with Start Menu shortcut and uninstaller |
-            | `orbshacker.exe` | Portable standalone .exe (from dist folder) |
+            | `Orbshacker-${{ steps.version.outputs.VERSION }}-Setup.exe` | **Recommended** — Installer with Start Menu shortcut and uninstaller |
 
             ### ✨ What's new
             - Brand new desktop GUI built with CustomTkinter — no terminal needed
@@ -83,13 +91,12 @@ jobs:
             - Windows installer for easy setup
 
             ### 🚀 Quick start
-            1. Download and run `Orbshacker-${{ steps.tag.outputs.TAG_NAME }}-Setup.exe`
+            1. Download and run `Orbshacker-${{ steps.version.outputs.VERSION }}-Setup.exe`
             2. Launch Orbshacker from Start Menu or Desktop shortcut
             3. Search for a game and click "Create & Launch"
 
             See the [commit log](https://github.com/${{ github.repository }}/commits/${{ steps.tag.outputs.TAG_NAME }}) for details.
           files: |
-            dist/orbshacker.exe
-            dist/Orbshacker-2.1.1-Setup.exe
+            dist/Orbshacker-${{ steps.version.outputs.VERSION }}-Setup.exe
           draft: false
           prerelease: false

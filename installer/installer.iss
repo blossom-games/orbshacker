@@ -7,7 +7,7 @@
 ;   Or let GitHub Actions handle it.
 
 #define MyAppName "Orbshacker"
-#define MyAppVersion "2.1.1"
+#define MyAppVersion "2.1.2"
 #define MyAppPublisher "Ethan Tang"
 #define MyAppURL "https://github.com/blossom-games/orbshacker"
 #define MyAppExeName "orbshacker.exe"
