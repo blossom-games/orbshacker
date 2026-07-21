@@ -276,9 +276,9 @@ class OrbshackerApp(ctk.CTk):
         self._init_backend()
         self._show_page(self.HOME)
 
-        # Bind minimize to tray
+        # Bind minimize to tray (CustomTkinter uses <Unmap> for minimize)
         if self._minimize_to_tray:
-            self.bind("<Iconify>", self._on_minimize)
+            self.bind("<Unmap>", self._on_minimize)
 
         # Bind keyboard shortcuts
         self._bind_shortcuts()

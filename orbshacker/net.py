@@ -11,9 +11,13 @@ from .errors import NetworkError
 def fetch_json(url: str, headers: dict = None, params: dict = None, timeout: int = None) -> object:
     """GET *url* and return parsed JSON. Raises NetworkError on failure."""
     try:
+        # Disable automatic brotli decompression which can fail
+        headers = headers or {}
+        headers.setdefault("Accept-Encoding", "gzip, deflate")
+
         resp = requests.get(
             url,
-            headers=headers or {},
+            headers=headers,
             params=params or {},
             timeout=timeout or config.REQUEST_TIMEOUT,
         )
