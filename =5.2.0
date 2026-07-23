@@ -1,7 +1,0 @@
-Collecting customtkinter
-  Using cached customtkinter-6.0.0-py3-none-any.whl.metadata (698 bytes)
-Requirement already satisfied: darkdetect in C:\Users\ethan\AppData\Local\Programs\Python\Python311\Lib\site-packages (from customtkinter) (0.8.0)
-Requirement already satisfied: packaging in C:\Users\ethan\AppData\Local\Programs\Python\Python311\Lib\site-packages (from customtkinter) (25.0)
-Using cached customtkinter-6.0.0-py3-none-any.whl (302 kB)
-Installing collected packages: customtkinter
-Successfully installed customtkinter-6.0.0
