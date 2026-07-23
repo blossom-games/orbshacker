@@ -7,7 +7,7 @@
 ;   Or let GitHub Actions handle it.
 
 #define MyAppName "Orbshacker"
-#define MyAppVersion "2.1.2"
+#define MyAppVersion "2.1.5"
 #define MyAppPublisher "Ethan Tang"
 #define MyAppURL "https://github.com/blossom-games/orbshacker"
 #define MyAppExeName "orbshacker.exe"
@@ -40,7 +40,7 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 Name: "desktopicon"; Description: "Create a &desktop shortcut"; GroupDescription: "Additional icons:"; Flags: checkedonce
 
 [Files]
-Source: "..\dist\{#MyAppExeName}"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\dist\orbshacker-v{#MyAppVersion}.exe"; DestDir: "{app}"; DestName: "orbshacker-v{#MyAppVersion}.exe"; Flags: ignoreversion
 Source: "..\settings.py"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\README.md"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
@@ -49,12 +49,12 @@ Source: "..\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
 Name: "{app}"; Permissions: everyone-modify
 
 [Icons]
-Name: "{group}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"
+Name: "{group}\{#MyAppName}"; Filename: "{app}\orbshacker-v{#MyAppVersion}.exe"
 Name: "{group}\{cm:UninstallProgram,{#MyAppName}}"; Filename: "{uninstallexe}"
-Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: desktopicon
+Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\orbshacker-v{#MyAppVersion}.exe"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\{#MyAppExeName}"; Description: "Launch {#MyAppName}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\orbshacker-v{#MyAppVersion}.exe"; Description: "Launch {#MyAppName}"; Flags: nowait postinstall skipifsilent
 
 [UninstallRun]
 ; Clean up any fake executables left on Desktop
