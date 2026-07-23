@@ -275,6 +275,10 @@ class OrbshackerApp(ctk.CTk):
         # Build UI
         self._build_layout()
         self._init_backend()
+
+        # Restore window state BEFORE binding minimize to avoid triggering Unmap
+        self._restore_window_state()
+
         self._show_page(self.HOME)
 
         # Bind minimize to tray (CustomTkinter uses <Unmap> for minimize)
@@ -284,9 +288,6 @@ class OrbshackerApp(ctk.CTk):
 
         # Bind keyboard shortcuts
         self._bind_shortcuts()
-
-        # Restore window state
-        self._restore_window_state()
 
         # Auto-cleanup timer
         self._auto_cleanup_timer = None
