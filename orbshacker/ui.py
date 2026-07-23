@@ -63,7 +63,8 @@ def print_banner():
 
 def loading_animation(text, duration=1.5):
     """Display loading animation."""
-    frames = ["⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"]
+    # Use ASCII-compatible frames for Windows console
+    frames = ["|", "/", "-", "\\"]
     end_time = time.time() + duration
     i = 0
     while time.time() < end_time:

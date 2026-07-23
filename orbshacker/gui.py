@@ -267,6 +267,7 @@ class OrbshackerApp(ctk.CTk):
         self._current_page_key: str | None = None
         self._tray_icon = None
         self._minimize_to_tray = get_setting("minimize_to_tray", True)
+        self._initialized = False  # Track if window is fully initialized
 
         # Try icon
         _try_set_icon(self)
@@ -277,8 +278,9 @@ class OrbshackerApp(ctk.CTk):
         self._show_page(self.HOME)
 
         # Bind minimize to tray (CustomTkinter uses <Unmap> for minimize)
+        # Use a short delay to ensure window is fully mapped first
         if self._minimize_to_tray:
-            self.bind("<Unmap>", self._on_minimize)
+            self.after(500, self._bind_minimize)
 
         # Bind keyboard shortcuts
         self._bind_shortcuts()
@@ -384,7 +386,8 @@ class OrbshackerApp(ctk.CTk):
                 f"Loaded {len(self._db.games)} games from {self._db.source}", "OK"))
             self.after(0, self._update_home_db_status)
         except Exception as e:
-            self.after(0, lambda: self._log(f"Database load failed: {e}", "ERROR"))
+            err_msg = str(e)
+            self.after(0, lambda: self._log(f"Database load failed: {err_msg}", "ERROR"))
 
     def _check_update(self):
         try:
@@ -742,8 +745,20 @@ class OrbshackerApp(ctk.CTk):
 
     # ── System Tray ───────────────────────────────────────────────────────
 
+    def _bind_minimize(self):
+        """Bind minimize event after window is fully initialized."""
+        self._initialized = True
+        if self._minimize_to_tray:
+            self.bind("<Unmap>", self._on_minimize)
+
     def _on_minimize(self, event=None):
         """Minimize to system tray."""
+        # Ignore if not fully initialized
+        if not self._initialized:
+            return
+        # Ignore if window is not currently viewable
+        if not self.winfo_viewable():
+            return
         self.after(100, self._hide_to_tray)
 
     def _hide_to_tray(self):
